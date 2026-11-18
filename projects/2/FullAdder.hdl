@@ -11,5 +11,25 @@ CHIP FullAdder {
         carry;   // Left bit of a + b + c
 
     PARTS:
-    //// Replace this comment with your code.
+    And(a = b, b = c, out = bAndc);
+    Not(in = a, out = Nota);
+    And(a = Nota, b = bAndc, out = carry1);
+    Or(a = b, b = c, out = bOrc);
+    And(a = a, b = bOrc, out = carry2);
+    Or(a = carry1, b = carry2, out = carry);
+
+    Or(a = a, b = b, out = aOrb);
+    Or(a = a, b = c, out = aOrc);
+    Not(in = aOrb, out = NotaOrb);
+    Not(in = aOrc, out = NotaOrc);
+    Not(in = bOrc, out = NotbOrc);
+
+    And(a = a, b = NotbOrc, out = sum1);
+    And(a = b, b = NotaOrc, out = sum2);
+    And(a = c, b = NotaOrb, out = sum3);
+    And(a = a, b = bAndc, out = sum4);
+    
+    Or(a = sum1, b = sum2, out = sum21);
+    Or(a = sum21, b = sum3, out = sum22);
+    Or(a = sum22, b = sum4, out = sum);
 }
