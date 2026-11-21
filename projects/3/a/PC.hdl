@@ -14,5 +14,13 @@ CHIP PC {
     OUT out[16];
     
     PARTS:
-    //// Replace this comment with your code.
+    Inc16(in = out1, out = OutInc);
+    Not(in = load, out = Notload);
+    And(a = inc, b = Notload, out = Muxsel);
+    Mux16(a = in, b = OutInc, sel = Muxsel, out = MuxResetIn);
+    Mux16(a = MuxResetIn, b = false, sel = reset, out = RegisterIn);
+    Or(a = reset, b = load, out = Registerload1);
+    Or(a = Registerload1, b = inc, out= Registerload);
+    Register(in = RegisterIn, load = Registerload, out = out1);
+    Or16(a = out1, b = out1, out = out);
 }
