@@ -1,11 +1,44 @@
-// This file is part of www.nand2tetris.org
-// and the book "The Elements of Computing Systems"
-// by Nisan and Schocken, MIT Press.
-// File name: projects/4/Fill.asm
+(DETECT)
+    @KBD
+    D=M
+    @NEED_PAINT
+    D;JNE
+    @NEED_CLEAR
+    D;JEQ
 
-// Runs an infinite loop that listens to the keyboard input. 
-// When a key is pressed (any key), the program blackens the screen,
-// i.e. writes "black" in every pixel. When no key is pressed, 
-// the screen should be cleared.
+(NEED_PAINT)
+    @need_paint
+    M=-1
+    @FILL
+    0;JMP
 
-//// Replace this comment with your code.
+(NEED_CLEAR)
+    @need_paint
+    M=0
+    @FILL
+    0;JMP
+
+(FILL)
+    @SCREEN
+    D=A
+    @addr
+    M=D
+(LOOP)
+    @need_paint
+    D=M
+    @addr
+    A=M
+    M=D
+    @addr
+    D=M
+    @24575 //end of SCREEN
+    D=D-A
+    @ENDFILL
+    D;JEQ
+    @addr
+    M=M+1
+    @LOOP
+    0;JMP
+(ENDFILL)
+    @DETECT
+    0;JMP
